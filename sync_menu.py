@@ -51,6 +51,10 @@ def build_item_html(row):
     plato = html.escape(row.get("plato", "").strip())
     desc = html.escape(row.get("descripcion", "").strip())
     precio = row.get("precio", "").strip()
+    try:
+        precio = f"{float(precio.replace(',', '.')):.2f}" if precio else ""
+    except ValueError:
+        pass
     price_html = f"${html.escape(precio)}" if precio else ""
     desc_html = f"<p>{desc}</p>" if desc else ""
     return f'<article class="menu-item"><h3>{plato}</h3><span class="menu-price">{price_html}</span>{desc_html}</article>'
