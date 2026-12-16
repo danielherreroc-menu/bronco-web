@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light">
+<title>Arma tu Navidad Bronco</title>
+<meta name="description" content="Cotizador de Navidad de Restaurante Bronco. Indicas cuántas personas son, eliges combos para compartir (pernil, jamón o pavo) o los platos servidos de los Reyes Magos, agregas extras y notas, y la página arma la cotización con ITBMS. Al final envías el pedido por WhatsApp al restaurante, se lo mandas a otra persona o lo guardas como imagen.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rye&family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffaf0,#1c1814);--card:light-dark(#fff,#272019);--ink:light-dark(#24211d,#fff4e0);--soft:light-dark(#6b625a,#c9bba8);--line:light-dark(#eadfc8,#44382c);--teal:light-dark(#004876,#8ec5ea);--red:#d7282f;--redt:light-dark(#b81f25,#ff8f7a);--green:#048253;--chip:light-dark(#fff5e3,#2f261d);--hdr:#d7282f;--hdrink:#fffaf0;--top:#004876;--fd:'Barlow Condensed','Arial Narrow',sans-serif;--wd:700;--fs:Barlow,Arial,sans-serif;--fh1:Rye,Georgia,serif;--wh1:400;--fsc:'Barlow Condensed','Arial Narrow',sans-serif;--wsc:600}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--fs);overflow-x:clip}
+.band{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+header{background:var(--hdr);color:var(--hdrink);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2.2rem);padding-bottom:2rem;position:relative;overflow:hidden}
+header .in{max-width:1180px;margin:0 auto;position:relative}
+.script{font:var(--wsc) clamp(34px,6vw,52px)/1 var(--fsc)}
+h1{font:var(--wh1) clamp(40px,8vw,78px)/1 var(--fh1);margin:.05em 0 .25em;letter-spacing:.01em}
+header p{margin:0;max-width:52ch;font-size:17px}
+.lights{position:absolute;inset:0 0 auto 0;height:34px;pointer-events:none}
+main{max-width:1180px;margin:0 auto;padding-block:28px 120px;display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:28px;align-items:start}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
+.step{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:18px}
+.step h2{font:var(--wd) 26px/1.1 var(--fd);margin:0 0 4px;color:var(--teal);letter-spacing:.01em}
+.step h2 b{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;font:var(--wd) 18px var(--fd);margin-right:10px;vertical-align:3px}
+.hint{color:var(--soft);margin:0 0 14px;font-size:15px}
+.big{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.qty{display:inline-flex;align-items:center;border:2px solid var(--line);border-radius:999px;background:var(--chip)}
+.qty button{width:44px;height:44px;border:0;background:none;color:var(--ink);font:800 22px var(--fs);cursor:pointer;border-radius:50%}
+.qty button:disabled{opacity:.3;cursor:default}
+.qty span{min-width:44px;text-align:center;font-weight:800;font-size:18px}
+.qty.lg span{font:var(--wd) 34px var(--fd);min-width:70px}
+.qty.lg button{width:56px;height:56px;font-size:28px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid var(--line);background:var(--chip);color:var(--ink);font:700 15px var(--fs);cursor:pointer}
+.chip[aria-pressed=true]{border-color:var(--red);background:var(--red);color:#fff}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.opt{position:relative;text-align:left;border:2px solid var(--line);background:var(--chip);color:var(--ink);border-radius:14px;padding:14px 16px;cursor:pointer;font:15px/1.4 var(--fs)}
+.opt strong{display:block;font-size:18px;margin-bottom:2px}
+.opt em{font-style:normal;color:var(--redt);font-weight:800}
+.opt[aria-pressed=true]{border-color:var(--red);box-shadow:0 0 0 3px color-mix(in srgb,var(--red) 25%,transparent)}
+.tag{display:inline-block;background:var(--green);color:#fff;font:800 12px var(--fs);border-radius:999px;padding:2px 10px;margin-bottom:6px}
+.info{background:none;border:0;color:var(--teal);font:800 15px var(--fs);text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:44px;padding:0 4px}
+.note{background:color-mix(in srgb,var(--teal) 10%,transparent);border-radius:12px;padding:12px 14px;margin:14px 0;font-size:15px}
+.combo{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 0;border-top:1px dashed var(--line)}
+.combo .lbl{font-weight:800;width:92px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px dashed var(--line)}
+.row:first-child{border-top:0}
+.row .t{font-weight:700}.row .t small{display:block;font-weight:400;color:var(--soft);font-size:14px}
+.sub{font:var(--wd) 18px var(--fd);color:var(--teal);margin:18px 0 4px;letter-spacing:.02em;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.count{font-weight:800;margin-top:8px}.count.ok{color:var(--green)}.count.bad{color:var(--redt)}
+label{display:block;font-weight:700;margin:12px 0 6px}
+input,textarea{width:100%;min-height:46px;border:2px solid var(--line);border-radius:12px;background:var(--chip);color:var(--ink);font:16px var(--fs);padding:8px 12px}
+textarea{min-height:96px;resize:vertical}
+button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+aside{position:sticky;top:calc(env(safe-area-inset-top,0px) + 16px)}
+@media(max-width:900px){aside{position:static}}
+.ticket{background:var(--card);border-radius:18px;border:1px solid var(--line);overflow:hidden;box-shadow:0 10px 30px -18px rgba(0,0,0,.4)}
+.ticket .top{background:var(--top);color:#fff;padding:16px 20px}
+.ticket .top div{font:var(--wd) 24px var(--fd);letter-spacing:.02em}
+.ticket .top span{font-size:14px;opacity:.9}
+.lines{padding:8px 20px}
+.ln{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.ln span:last-child{white-space:nowrap;font-weight:700}
+.ln.pend span:last-child{font-weight:400;color:var(--soft);font-size:13px}
+.lnote{font-size:14px;color:var(--soft);padding:8px 0;border-bottom:1px dashed var(--line)}
+.empty{color:var(--soft);padding:16px 0;font-size:15px}
+.tot{padding:6px 20px 16px}
+.tot .ln{border:0;padding:3px 0;color:var(--soft)}
+.tot .grand{color:var(--ink);font-size:20px;font-weight:800;border-top:2px solid var(--ink);padding-top:10px;margin-top:6px}
+.tot .grand span:last-child{font:var(--wd) 30px var(--fd);color:var(--redt)}
+.tot p{margin:8px 0 0;font-size:14px;color:var(--soft)}
+.acts{padding:0 20px 20px;display:grid;gap:10px}
+.wa{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;border-radius:14px;background:var(--green);color:#fff;font:800 17px var(--fs);text-decoration:none;text-align:center;padding:6px 12px}
+.wa[aria-disabled=true]{background:#9aa5a4;pointer-events:none}
+.wa.alt{background:none;border:2px solid var(--green);color:var(--green)}
+.wa.alt[aria-disabled=true]{background:none;border-color:#9aa5a4;color:#9aa5a4}
+.copy{min-height:48px;border-radius:14px;border:2px solid var(--teal);background:none;color:var(--teal);font:800 16px var(--fs);cursor:pointer}
+.missing{font-size:14px;color:var(--redt);margin:0}
+.share{border-top:2px dashed var(--line);margin:0 20px;padding:18px 0 20px;display:grid;gap:10px}
+.share h3{font:var(--wd) 22px var(--fd);color:var(--teal);margin:0;letter-spacing:.02em}
+.share p{margin:0;font-size:14px;color:var(--soft)}
+.ph{display:flex;align-items:center;border:2px solid var(--line);border-radius:12px;background:var(--chip)}
+.ph span{padding:0 4px 0 12px;font-weight:800;color:var(--soft)}
+.ph input{border:0;background:none}
+.fine{font-size:13px;color:var(--soft);padding:0 20px 18px;margin:0}
+details{padding:0 20px 18px}summary{cursor:pointer;font-weight:700;color:var(--teal);min-height:32px}
+pre{white-space:pre-wrap;font:14px/1.45 ui-monospace,Menlo,monospace;background:var(--chip);border-radius:10px;padding:12px;margin:8px 0 0;overflow-x:auto}
+dialog{border:0;border-radius:20px;padding:0;max-width:min(440px,calc(100vw - 32px));width:100%;background:var(--card);color:var(--ink);box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}
+dialog::backdrop{background:rgba(20,30,31,.55)}
+dialog .dh{background:var(--hdr);color:var(--hdrink);padding:18px 20px 14px}
+dialog .dh small{font:var(--wsc) 22px var(--fsc)}
+dialog .dh h3{font:var(--wd) 30px/1 var(--fd);margin:2px 0 0;letter-spacing:.01em}
+dialog .db{padding:16px 20px 20px}
+dialog ul{margin:0 0 14px;padding:0;list-style:none}
+dialog li{padding:9px 0 9px 30px;border-bottom:1px dashed var(--line);position:relative;font-weight:700}
+dialog li::before{content:"";position:absolute;left:6px;top:15px;width:10px;height:10px;border-radius:50%;background:var(--red)}
+dialog li small{display:block;font-weight:400;color:var(--soft)}
+dialog .close{width:100%;min-height:48px;border-radius:14px;border:0;background:var(--teal);color:#fff;font:800 16px var(--fs);cursor:pointer}
+#imgOut{display:block;width:100%;border-radius:12px;border:1px solid var(--line);margin-bottom:12px}
+.bar{display:none}
+@media(max-width:900px){.bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:5;justify-content:space-between;align-items:center;gap:12px;background:var(--card);border-top:2px solid var(--red);padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.bar b{font:var(--wd) 24px var(--fd);color:var(--redt)}.bar a{background:var(--red);color:#fff;text-decoration:none;font-weight:800;padding:12px 18px;border-radius:12px;min-height:44px}}
+.test{background:#1d2a2b;color:#FFF2DE;font-size:13px;text-align:center;padding:6px 16px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+img{max-width:100%}[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="test">Versión de prueba para el equipo</div>
+<header class="band">
+  <svg class="lights" viewBox="0 0 1200 34" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 6 Q75 30 150 6 T300 6 T450 6 T600 6 T750 6 T900 6 T1050 6 T1200 6" fill="none" stroke="#7a1414" stroke-width="2"/>
+    <g id="bulbs"></g>
+  </svg>
+  <div class="in">
+    <div class="script">ARMA TU</div>
+    <h1>Navidad Bronco</h1>
+    <p>Dinos cuántos son, escoge lo que va en la mesa y te armamos la cotización. Mándala a Bronco por WhatsApp o compártela con la familia.</p>
+  </div>
+</header>
+<main class="band">
+  <div>
+    <section class="step" id="s1">
+      <h2><b>1</b>¿Cuántos son en la mesa?</h2>
+      <p class="hint">Cuenta a todos los que van a comer.</p>
+      <div class="big">
+        <div class="qty lg"><button id="nMinus" aria-label="Menos personas">−</button><span id="nVal">4</span><button id="nPlus" aria-label="Más personas">+</button></div>
+        <div class="chips" id="nChips"></div>
+      </div>
+    </section>
+    <section class="step" id="s2">
+      <h2><b>2</b>¿Cómo lo quieren?</h2>
+      <p class="hint">Los combos son para compartir entre 4; los platos de los Reyes Magos vienen servidos, uno por persona.</p>
+      <div class="opts" id="modeOpts"></div>
+      <div id="modeBody"></div>
+    </section>
+    <section class="step" id="s3">
+      <h2><b>3</b>¿Le agregamos algo?</h2>
+      <p class="hint">Opcional. Para que nadie se quede con hambre.</p>
+      <div class="sub">Carnes adicionales</div><p class="hint" style="margin:0 0 4px">Cada + le suma media libra.</p><div id="exC"></div>
+      <div class="sub">Agranda tu Navidad</div><div id="exA"></div>
+      
+      <div class="sub">Favoritos de la casa</div><div id="exB"></div>
+    </section>
+    <section class="step" id="s4">
+      <h2><b>4</b>Notas para Bronco</h2>
+      <p class="hint">Opcional. Lo que quieras que sepamos de tu pedido.</p>
+      <label for="fName">Tu nombre</label><input id="fName" autocomplete="name" placeholder="Nombre y apellido">
+      <label for="fCel">Tu celular</label><input id="fCel" type="tel" inputmode="tel" autocomplete="tel" placeholder="6000-0000">
+      <label for="fNotes">Notas</label><textarea id="fNotes" placeholder="Ej.: quiero todo servido junto en una sola bandeja"></textarea>
+    </section>
+  </div>
+  <aside id="ticket">
+    <div class="ticket">
+      <div class="top"><div>Tu cotización</div><span id="tFor">Para 4 personas</span></div>
+      <div class="lines" id="tLines"></div>
+      <div class="tot" id="tTot"></div>
+      <div class="acts">
+        <p class="missing" id="tMiss"></p>
+        <a class="wa" id="tWa" href="#" target="_blank" rel="noopener" aria-disabled="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path id="waIcon" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>
+          Enviar pedido a Bronco
+        </a>
+        <button class="copy" id="tCopy">Copiar pedido</button>
+      </div>
+      <div class="share">
+        <h3>Compártelo con la familia</h3>
+        <p>Mándale tu Navidad a quien paga, a quien la recoge o al chat de la familia.</p>
+        <div class="ph"><span>+507</span><input id="fPhone" inputmode="tel" autocomplete="off" placeholder="WhatsApp de la otra persona (opcional)" aria-label="WhatsApp de la otra persona"></div>
+        <a class="wa alt" id="sWa" href="#" target="_blank" rel="noopener" aria-disabled="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#waIcon"/></svg>
+          <span id="sWaTxt"></span>
+        </a>
+        <button class="copy" id="sImg">Guardar como imagen</button>
+      </div>
+      <details><summary>Ver el mensaje que le llega a Bronco</summary><pre id="tMsg"></pre></details>
+      <p class="fine">Precios en dólares. Del 1 al 31 de diciembre o hasta agotar existencias. Cantidades limitadas. No aplican otros descuentos. WhatsApp 6397-5964.</p>
+    </div>
+  </aside>
+</main>
+<div class="bar"><div><small>Total</small><br><b id="bTot">$0.00</b></div><a href="#ticket">Ver pedido</a></div>
+<dialog id="dInfo"><div class="dh"><small id="dKick"></small><h3 id="dTitle"></h3></div><div class="db"><ul id="dList"></ul><button class="close" data-close>Listo</button></div></dialog>
+<dialog id="dImg"><div class="dh"><small>Tu Navidad</small><h3>Guárdala o compártela</h3></div><div class="db"><img id="imgOut" alt="Imagen de la cotización de Navidad Bronco"><p class="hint">En el celular, mantén presionada la imagen para guardarla o compartirla. En la computadora, clic derecho → Guardar imagen.</p><button class="close" data-close>Listo</button></div></dialog>
+<script>
+{
+const C={"WA": "50763975964", "LINK": "restaurantebronco.com/navidad", "bulbs": ["#f1e4b2", "#ffa400", "#00afaa", "#095540"], "PROT": [{"id": "pernil", "n": "Pernil", "combo": 45}, {"id": "jamon", "n": "Jamón", "combo": 49}, {"id": "pavo", "n": "Pavo", "combo": 50}], "PLATOS": [{"id": "gas", "n": "Gaspar", "d": "Pernil asado", "p": 13.5}, {"id": "bal", "n": "Baltasar", "d": "Jamón navideño", "p": 14.5}, {"id": "mel", "n": "Melchor", "d": "Pechuga de pavo rellena", "p": 14.5}, {"id": "rey", "n": "Reyes Magos", "d": "Jamón navideño y pechuga de pavo rellena", "p": 15.5}], "COMBO_INC": ["Arroz con guandú", "Plátano en tentación", "Tamalitos de gallina", "Rosca artesanal"], "PLATO_INC": ["Arroz con guandú", "Plátano en tentación", "Ensalada de papa", "Tamalitos", "Dulce de frutas"], "EXA": [{"id": "rosca", "n": "Rosca artesanal", "d": "1 unidad", "p": 7}, {"id": "tamal", "n": "Tamalito de gallina", "p": 2.5}, {"id": "ens", "n": "Ensalada de papa", "d": "Para 4 personas", "p": 8, "line": "Ensalada de papa (para 4)"}], "EXD": [], "EXB": [{"id": "apollo", "n": "Arroz con pollo", "d": "Para 4 personas", "p": 20, "line": "Arroz con pollo (para 4)"}, {"id": "cev", "n": "Ceviche", "d": "1 libra", "p": 12, "line": "Ceviche (1 libra)"}], "LB": [{"id": "lpernil", "n": "Pernil", "p": 8.75}, {"id": "ljamon", "n": "Jamón", "p": 11.25}, {"id": "lpavo", "n": "Pavo", "p": 12}], "ALT": null, "IMG": {"bg": "#fffaf0", "hdr": "#d7282f", "hdrInk": "#fffaf0", "fKick": "600 56px 'Barlow Condensed', sans-serif", "fTitle": "96px Rye, Georgia, serif", "title": "BRONCO", "accent": "#d7282f", "accent2": "#004876", "ink": "#24211d", "soft": "#6b625a", "line": "#eadfc8", "foot": "#004876", "fs": "Barlow, Arial, sans-serif", "fTotal": "bold 84px 'Barlow Condensed', sans-serif"}, "T": {"carry": "Llevas {got} de {target} {w}", "which": "¿De qué {lo} quieres?", "mix": "Puedes mezclar: uno de pavo y otro de pernil, por ejemplo.", "carryC": "Llevas <b>{tot} {w}</b>: alcanza{n} para {p}. ¿Quieres que sobre para el recalentado?", "addOne": "¿Quieres sumar un combo para compartir o para llevar?", "justRight": "Completas con lo justo.", "keepCombos": "Sigue con los combos", "remNote": "Para <b>{n}</b> te alcanzan <b>{k} {w}</b> ({pp} personas) y te {falta} <b>{f}</b>.", "remNote0": "Para <b>{n}</b>, un combo alcanza para 4.", "pickN": "Escoge {n} {w}", "pickProt": "escoge la proteína del", "completeN": "completa {target} {w} (llevas {got})", "empty": "Todavía no hay nada. Empieza por el paso 2.", "coord": "El día y la hora de retiro los coordinas con Bronco por WhatsApp.", "hello": "Hola Bronco, quiero hacer este pedido de Navidad:", "bye": "¿Para qué día y hora lo puedo retirar? ¡Gracias!", "shareHead": "Mira la Navidad que armé en Bronco 🎄", "shareCta": "Arma la tuya aquí:", "sendTo": "Mandárselo por WhatsApp", "pickWho": "Escoger a quién mandárselo", "protPick": "La proteína que escojas", "imgKick": "Mi Navidad", "imgWa": "Pídelo por WhatsApp 6397-5964", "imgLink": "Arma la tuya en", "copied": "¡Copiado! Pégalo en WhatsApp", "copyFail": "Selecciona el mensaje de abajo y cópialo"}}, T=C.T, TAX=0.07;
+const PROT=C.PROT, PLATOS=C.PLATOS, EXA=C.EXA, EXD=C.EXD, EXB=C.EXB, LB=C.LB, ALT=C.ALT, HAS_PL=PLATOS.length>0;
+const S={n:4,mode:'combo',rem:null,extra:0,combos:[],pl:{},ex:{},name:'',cel:'',notes:'',phone:''};
+const $=id=>document.getElementById(id);
+const money=v=>'$'+v.toFixed(2);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sum=(o,keys)=>keys.reduce((a,k)=>a+(o[k]||0),0);
+const plural=(k,s,p)=>k===1?s:p;
+const fill=(s,o)=>s.replace(/\{(\w+)\}/g,(_,k)=>o[k]??'');
+$('bulbs').innerHTML=Array.from({length:16},(_,i)=>{const x=40+i*72.5,y=6+Math.abs(Math.sin((x/150)*Math.PI))*18,c=C.bulbs[i%C.bulbs.length];return `<circle cx="${x}" cy="${y+6}" r="6" fill="${c}"/>`}).join('');
+
+function plan(){
+  const k=Math.floor(S.n/4), r=S.n%4;
+  if(S.mode!=='combo') return {combos:0,k,r,plRem:0,altRem:0};
+  const sug=r===0?null:(r>=3?'combo':(HAS_PL?'plato':(ALT?'alt':'combo')));
+  const rem=r===0?null:(S.rem||sug);
+  return {k,r,rem,sug,combos:k+(rem==='combo'?1:0),plRem:rem==='plato'?r:0,altRem:rem==='alt'?r:0};
+}
+function syncCombos(){const want=plan().combos+S.extra;while(S.combos.length<want)S.combos.push(null);S.combos.length=want;}
+function qty(id,val,min,max,shown){return `<div class="qty"><button data-q="${id}" data-d="-1" ${val<=min?'disabled':''} aria-label="Quitar">−</button><span style="${shown?'min-width:64px':''}">${shown??val}</span><button data-q="${id}" data-d="1" ${val>=max?'disabled':''} aria-label="Agregar">+</button></div>`}
+function platoRows(target){
+  const got=sum(S.pl,PLATOS.map(p=>p.id));
+  return PLATOS.map(p=>`<div class="row"><div class="t">${p.n} · ${money(p.p)}<small>${p.d}</small></div>${qty('pl:'+p.id,S.pl[p.id]||0,0,got>=target?(S.pl[p.id]||0):999)}</div>`).join('')+
+   `<p class="count ${got===target?'ok':'bad'}">${got===target?'✓ ':''}${fill(T.carry,{got,target,w:plural(target,'plato','platos')})}</p>`;
+}
+function combosBlock(base){
+  const tot=S.combos.length;let h='';
+  if(tot){
+    h+=`<div class="sub"><span>${fill(T.which,{lo:plural(tot,'lo','los')})}</span><button class="info" data-info="combo">¿Qué trae el combo?</button></div>`;
+    h+=S.combos.map((c,i)=>`<div class="combo"><span class="lbl">Combo ${i+1}</span><div class="chips">${PROT.map(x=>`<button class="chip" data-c="${i}" data-p="${x.id}" aria-pressed="${c===x.id}">${x.n} · ${money(x.combo)}</button>`).join('')}${i>=base?`<button class="info" data-delc="${i}">Quitar</button>`:''}</div></div>`).join('');
+    if(tot>1) h+=`<p class="hint" style="margin-top:8px">${T.mix}</p>`;
+  }
+  h+=`<div class="note" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap"><span>${tot?fill(T.carryC,{tot,w:plural(tot,'combo','combos'),n:tot>1?'n':'',p:tot*4}):T.addOne}</span><button class="chip" data-addc="1" aria-pressed="false">+ Agregar otro combo</button></div>`;
+  return h;
+}
+function lbTxt(h){if(!h)return '0 lb';const w=Math.floor(h/2),f=h%2;return (w?w:'')+(f?'½':'')+' lb';}
+function render(){
+  syncCombos();const p=plan();
+  $('nVal').textContent=S.n;$('nMinus').disabled=S.n<=1;$('nPlus').disabled=S.n>=80;
+  $('nChips').innerHTML=[4,6,8,10,12,16].map(v=>`<button class="chip" data-n="${v}" aria-pressed="${S.n===v}">${v}</button>`).join('');
+  const minC=Math.min(...PROT.map(x=>x.combo));
+  $('modeOpts').innerHTML=HAS_PL?`
+    <button class="opt" data-mode="combo" aria-pressed="${S.mode==='combo'}"><strong>Combos para compartir</strong>Cada combo es para 4 personas. <em>Desde ${money(minC).replace('.00','')}</em></button>
+    <button class="opt" data-mode="plato" aria-pressed="${S.mode==='plato'}"><strong>Platos servidos</strong>Uno por persona, ya servido. <em>Desde ${money(Math.min(...PLATOS.map(x=>x.p)))}</em></button>`:'';
+  let b='';
+  if(S.mode==='combo'){
+    if(p.r){
+      const f=p.r, o=[];
+      if(HAS_PL) o.push(['plato',`<button class="opt" data-rem="plato" aria-pressed="${p.rem==='plato'}"><strong>${f} ${plural(f,'plato servido','platos servidos')}</strong>${p.k?T.justRight:'Uno por persona.'}</button>`]);
+      if(ALT) o.push(['alt',`<button class="opt" data-rem="alt" aria-pressed="${p.rem==='alt'}"><strong>${f} ${plural(f,ALT.one,ALT.many)}</strong>${fill(ALT.desc,{p:money(ALT.p)})}</button>`]);
+      o.push(['combo',`<button class="opt" data-rem="combo" aria-pressed="${p.rem==='combo'}"><strong>${p.k?T.keepCombos:'1 combo'}</strong>${p.k?`Un combo más: alcanza para ${(p.k+1)*4} y sobra para el recalentado.`:'Alcanza para 4.'}</button>`]);
+      if(p.k) o.push(['none',`<button class="opt" data-rem="none" aria-pressed="${p.rem==='none'}"><strong>Nos quedamos con ${p.k} ${plural(p.k,'combo','combos')}</strong>Nos alcanza, no hace falta más.</button>`]);
+      o.sort((a,b)=>(b[0]===p.sug)-(a[0]===p.sug));
+      b+=`<div class="note">${p.k?fill(T.remNote,{n:S.n,k:p.k,w:plural(p.k,'combo','combos'),pp:p.k*4,falta:plural(f,'falta','faltan'),f}):fill(T.remNote0,{n:S.n})} ¿Cómo lo completamos?</div><div class="opts">${o.map(x=>x[1]).join('')}</div>`;
+    } else b+=`<div class="note">Para <b>${S.n}</b> son exactamente <b>${p.k} ${plural(p.k,'combo','combos')}</b>.</div>`;
+    b+=combosBlock(p.combos);
+    if(p.plRem){b+=`<div class="sub"><span>${p.plRem} ${plural(p.plRem,'plato servido','platos servidos')}</span><button class="info" data-info="plato">¿Qué trae el plato?</button></div>`+platoRows(p.plRem);}
+  } else {
+    b+=`<div class="sub"><span>${fill(T.pickN,{n:S.n,w:plural(S.n,'plato','platos')})}</span><button class="info" data-info="plato">¿Qué trae el plato?</button></div>`+platoRows(S.n);
+    b+=combosBlock(0);
+  }
+  $('modeBody').innerHTML=b;
+  const exRow=a=>a.map(x=>`<div class="row"><div class="t">${x.n} · ${money(x.p)}${x.d?`<small>${x.d}</small>`:''}</div>${qty('ex:'+x.id,S.ex[x.id]||0,0,99)}</div>`).join('');
+  $('exA').innerHTML=exRow(EXA);if($('exD'))$('exD').innerHTML=exRow(EXD);$('exB').innerHTML=exRow(EXB);
+  $('exC').innerHTML=LB.map(x=>{const h=S.ex[x.id]||0;return `<div class="row"><div class="t">${x.n} · ${money(x.p*2)} la libra${h?`<small>${lbTxt(h)} = ${money(x.p*h)}</small>`:''}</div>${qty('ex:'+x.id,h,0,40,lbTxt(h))}</div>`}).join('');
+  ticket();
+}
+function lines(){
+  const L=[],p=plan();
+  {const cnt={};S.combos.forEach(c=>{if(c)cnt[c]=(cnt[c]||0)+1});PROT.forEach(x=>{if(cnt[x.id])L.push([cnt[x.id],`Combo ${x.n.toLowerCase()} (para 4)`,x.combo]);});}
+  if(p.altRem)L.push([p.altRem,ALT.line,ALT.p]);
+  PLATOS.forEach(x=>{if(S.pl[x.id])L.push([S.pl[x.id],`Plato ${x.n} (${x.d.toLowerCase()})`,x.p]);});
+  [...EXA,...EXD,...EXB].forEach(x=>{if(S.ex[x.id])L.push([S.ex[x.id],x.line||x.n,x.p]);});
+  LB.forEach(x=>{const h=S.ex[x.id];if(h)L.push([1,`${x.n} adicional · ${lbTxt(h)}`,x.p*h]);});
+  return L;
+}
+function missing(){
+  const p=plan(),m=[];
+  const sinP=S.combos.map((c,i)=>c?0:i+1).filter(Boolean);
+  if(sinP.length)m.push(`${T.pickProt} ${sinP.length>1?'combo '+sinP.slice(0,-1).join(', ')+' y '+sinP.slice(-1):'combo '+sinP[0]}`);
+  const target=S.mode==='combo'?(p.plRem||0):S.n, got=sum(S.pl,PLATOS.map(x=>x.id));
+  if(target&&got!==target)m.push(fill(T.completeN,{target,w:plural(target,'plato','platos'),got}));
+  return m;
+}
+function totals(L){const sub=L.reduce((a,[q,,u])=>a+q*u,0),tax=Math.round(sub*TAX*100)/100;return {sub,tax,tot:Math.round((sub+tax)*100)/100};}
+const lineTxt=([q,n,u])=>`- ${q>1?q+' × ':''}${n}: ${money(q*u)}`;
+function ticket(){
+  const L=lines(),T2=totals(L);
+  $('tFor').textContent=`Para ${S.n} ${plural(S.n,'persona','personas')}`;
+  $('tLines').innerHTML=(L.length?L.map(([q,n,u])=>`<div class="ln"><span>${q>1?q+' × ':''}${esc(n)}</span><span>${money(q*u)}</span></div>`).join(''):`<p class="empty">${T.empty}</p>`)
+    +(S.notes.trim()?`<div class="lnote"><b>Notas:</b> ${esc(S.notes.trim())}</div>`:'');
+  $('tTot').innerHTML=`<div class="ln"><span>Subtotal</span><span>${money(T2.sub)}</span></div><div class="ln"><span>ITBMS 7%</span><span>${money(T2.tax)}</span></div><div class="ln grand"><span>Total</span><span>${money(T2.tot)}</span></div><p>${T.coord}</p>`;
+  $('bTot').textContent=money(T2.tot);
+  const m=missing(),ok=!m.length&&L.length;
+  $('tMiss').textContent=m.length?'Para enviar: '+m.join(', ')+'.':'';
+  const msg=[T.hello,'',...(S.name.trim()?[`Nombre: ${S.name.trim()}`]:[]),...(S.cel.trim()?[`Celular: ${S.cel.trim()}`]:[]),
+    `Somos ${S.n} ${plural(S.n,'persona','personas')}`,'',...L.map(lineTxt),'',
+    `Subtotal: ${money(T2.sub)}`,`ITBMS 7%: ${money(T2.tax)}`,`Total: ${money(T2.tot)}`,
+    ...(S.notes.trim()?['',`Notas: ${S.notes.trim()}`]:[]),'',T.bye].join('\n');
+  $('tMsg').textContent=msg;S._msg=msg;
+  const wa=$('tWa');wa.setAttribute('aria-disabled',ok?'false':'true');wa.href=ok?`https://wa.me/${C.WA}?text=${encodeURIComponent(msg)}`:'#';
+  const share=[T.shareHead,`Para ${S.n} ${plural(S.n,'persona','personas')}:`,'',...L.map(lineTxt),'',`Total: ${money(T2.tot)} con ITBMS`,'',`${T.shareCta} https://${C.LINK}/`].join('\n');
+  const digits=S.phone.replace(/\D/g,'').replace(/^507/,'');
+  const sw=$('sWa');sw.setAttribute('aria-disabled',L.length?'false':'true');
+  sw.href=L.length?`https://wa.me/${digits.length>=7?'507'+digits:''}?text=${encodeURIComponent(share)}`:'#';
+  $('sWaTxt').textContent=digits.length>=7?T.sendTo:T.pickWho;
+  $('sImg').disabled=!L.length;
+}
+function info(kind){
+  const c=kind==='combo';
+  $('dKick').textContent=c?'Para 4 personas':'Para 1 persona';
+  $('dTitle').textContent=c?'¿Qué trae el combo?':'¿Qué trae el plato?';
+  $('dList').innerHTML=c
+    ?`<li>${T.protPick}<small>${PROT.map(x=>`${x.full||x.n} ${money(x.combo)}`).join(' · ')}</small></li>`+C.COMBO_INC.map(x=>`<li>${x}</li>`).join('')
+    :`<li>La proteína del plato<small>${PLATOS.map(x=>`${x.n}: ${x.d.toLowerCase()}`).join(' · ')}</small></li>`+C.PLATO_INC.map(x=>`<li>${x}</li>`).join('');
+  $('dInfo').showModal();
+}
+async function makeImage(){
+  try{await document.fonts.ready;}catch(e){}
+  const I=C.IMG,L=lines(),T2=totals(L),W=1080,pad=72,lh=64,notes=S.notes.trim();
+  const H=420+L.length*lh+(notes?110:0)+300;
+  const cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d');
+  g.fillStyle=I.bg;g.fillRect(0,0,W,H);g.fillStyle=I.hdr;g.fillRect(0,0,W,300);
+  C.bulbs.forEach((c,i)=>{for(let x=40+i*66;x<W;x+=264){g.fillStyle=c;g.beginPath();g.arc(x,28+Math.abs(Math.sin(x/90))*14,11,0,7);g.fill();}});
+  g.fillStyle=I.hdrInk;g.font=I.fKick;g.fillText(T.imgKick,pad,150);
+  g.font=I.fTitle;let tt=I.title;while(g.measureText(tt).width>W-pad*2&&parseInt(g.font)>40)g.font=g.font.replace(/(\d+)px/,(_,n)=>(n-4)+'px');g.fillText(tt,pad,262);
+  let y=380;g.fillStyle=I.accent2;g.font=`bold 40px ${I.fs}`;g.fillText(`Para ${S.n} ${plural(S.n,'persona','personas')}`,pad,y);y+=30;
+  g.font=`34px ${I.fs}`;
+  L.forEach(([q,n,u])=>{y+=lh;g.fillStyle=I.ink;let t=(q>1?q+' × ':'')+n;while(g.measureText(t).width>W-pad*2-220)t=t.slice(0,-2);g.fillText(t,pad,y);
+    g.textAlign='right';g.font=`bold 34px ${I.fs}`;g.fillText(money(q*u),W-pad,y);g.textAlign='left';g.font=`34px ${I.fs}`;
+    g.strokeStyle=I.line;g.setLineDash([8,8]);g.beginPath();g.moveTo(pad,y+22);g.lineTo(W-pad,y+22);g.stroke();g.setLineDash([]);});
+  if(notes){y+=80;g.fillStyle=I.soft;g.font=`italic 30px ${I.fs}`;let t='Notas: '+notes;while(g.measureText(t).width>W-pad*2)t=t.slice(0,-4)+'…';g.fillText(t,pad,y);}
+  y+=90;g.fillStyle=I.ink;g.fillRect(pad,y-50,W-pad*2,4);
+  g.font=`bold 40px ${I.fs}`;g.fillText('Total con ITBMS',pad,y+20);
+  g.textAlign='right';g.fillStyle=I.accent;g.font=I.fTotal;g.fillText(money(T2.tot),W-pad,y+34);g.textAlign='left';
+  g.fillStyle=I.foot;g.fillRect(0,H-130,W,130);
+  g.fillStyle='#fff';g.font=`bold 34px ${I.fs}`;g.fillText(T.imgWa,pad,H-78);
+  g.font=`28px ${I.fs}`;g.fillText(T.imgLink+' '+C.LINK,pad,H-36);
+  $('imgOut').src=cv.toDataURL('image/png');$('dImg').showModal();
+}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.close!==undefined){t.closest('dialog').close();return;}
+  if(t.dataset.info){info(t.dataset.info);return;}
+  if(t.id==='tCopy'){copy();return;}
+  if(t.id==='sImg'){makeImage();return;}
+  if(t.id==='nMinus'){S.n=Math.max(1,S.n-1);S.rem=null;}
+  else if(t.id==='nPlus'){S.n=Math.min(80,S.n+1);S.rem=null;}
+  else if(t.dataset.n){S.n=+t.dataset.n;S.rem=null;}
+  else if(t.dataset.mode){S.mode=t.dataset.mode;}
+  else if(t.dataset.rem){S.rem=t.dataset.rem;}
+  else if(t.dataset.c){S.combos[+t.dataset.c]=t.dataset.p;}
+  else if(t.dataset.addc){S.extra++;}
+  else if(t.dataset.delc){S.combos.splice(+t.dataset.delc,1);S.extra=Math.max(0,S.extra-1);}
+  else if(t.dataset.q){const [k,id]=t.dataset.q.split(':'),d=+t.dataset.d,o=k==='pl'?S.pl:S.ex;o[id]=Math.max(0,(o[id]||0)+d);}
+  else return;
+  const p=plan(),target=S.mode==='combo'?(p.plRem||0):S.n;
+  let got=sum(S.pl,PLATOS.map(x=>x.id));
+  for(let i=PLATOS.length-1;i>=0&&got>target;i--){const id=PLATOS[i].id,cut=Math.min(S.pl[id]||0,got-target);S.pl[id]=(S.pl[id]||0)-cut;got-=cut;}
+  render();
+});
+document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close();}));
+$('fName').addEventListener('input',e=>{S.name=e.target.value;ticket();});
+$('fCel').addEventListener('input',e=>{S.cel=e.target.value;ticket();});
+$('fNotes').addEventListener('input',e=>{S.notes=e.target.value;ticket();});
+$('fPhone').addEventListener('input',e=>{S.phone=e.target.value;ticket();});
+async function copy(){
+  const b=$('tCopy');
+  try{await navigator.clipboard.writeText(S._msg);b.textContent=T.copied;}
+  catch(err){document.querySelector('details').open=true;b.textContent=T.copyFail;}
+  setTimeout(()=>b.textContent='Copiar pedido',3000);
+}
+render();
+}
+</script>
+</body>
+</html>
