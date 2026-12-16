@@ -107,6 +107,8 @@ dialog .close{width:100%;min-height:48px;border-radius:14px;border:0;background:
 .test{background:#1d2a2b;color:#FFF2DE;font-size:13px;text-align:center;padding:6px 16px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
+header p.pickup{display:inline-block;margin-top:14px;background:var(--hdrink);color:var(--hdr);font-weight:800;padding:8px 16px;border-radius:999px;font-size:15px}
+
 img{max-width:100%}[hidden]{display:none!important}
 </style>
 </head>
@@ -121,6 +123,7 @@ img{max-width:100%}[hidden]{display:none!important}
     <div class="script">ARMA TU</div>
     <h1>Navidad Bronco</h1>
     <p>Dinos cuántos son, escoge lo que va en la mesa y te armamos la cotización. Mándala a Bronco por WhatsApp o compártela con la familia.</p>
+    <p class="pickup">Solo para retirar en el local. No hacemos entregas a domicilio.</p>
   </div>
 </header>
 <main class="band">
@@ -178,7 +181,7 @@ img{max-width:100%}[hidden]{display:none!important}
         <button class="copy" id="sImg">Guardar como imagen</button>
       </div>
       <details><summary>Ver el mensaje que le llega a Bronco</summary><pre id="tMsg"></pre></details>
-      <p class="fine">Precios en dólares. Del 1 al 31 de diciembre o hasta agotar existencias. Cantidades limitadas. No aplican otros descuentos. WhatsApp 6397-5964.</p>
+      <p class="fine">Solo para retiro en el local. Precios en dólares. Del 1 al 31 de diciembre o hasta agotar existencias. Cantidades limitadas. No aplican otros descuentos. WhatsApp 6397-5964.</p>
     </div>
   </aside>
 </main>
@@ -283,7 +286,7 @@ function ticket(){
   const m=missing(),ok=!m.length&&L.length;
   $('tMiss').textContent=m.length?'Para enviar: '+m.join(', ')+'.':'';
   const msg=[T.hello,'',...(S.name.trim()?[`Nombre: ${S.name.trim()}`]:[]),...(S.cel.trim()?[`Celular: ${S.cel.trim()}`]:[]),
-    `Somos ${S.n} ${plural(S.n,'persona','personas')}`,'',...L.map(lineTxt),'',
+    `Somos ${S.n} ${plural(S.n,'persona','personas')}`,'Para retirar en el local','',...L.map(lineTxt),'',
     `Subtotal: ${money(T2.sub)}`,`ITBMS 7%: ${money(T2.tax)}`,`Total: ${money(T2.tot)}`,
     ...(S.notes.trim()?['',`Notas: ${S.notes.trim()}`]:[]),'',T.bye].join('\n');
   $('tMsg').textContent=msg;S._msg=msg;
