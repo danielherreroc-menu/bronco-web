@@ -9,7 +9,7 @@ const LEAD_SCRIPT = `<script>(function(){var fired=false;function visible(el){if
 // Pop-up de inscripcion al Club (reglas en /assets/club-popup.v1.js). Se carga diferido en todas las paginas.
 // Hasta el 7 de enero de 2027 sale el aviso de temporada (Navidad) en lugar del pop-up del club; despues vuelve solo el del club.
 const POPUP_SCRIPT_CLUB = '<script src="/assets/club-popup.v1.js" defer></script>';
-const POPUP_SCRIPT_NAVIDAD = '<script src="/assets/navidad-popup.v2.js" defer></script>';
+const POPUP_SCRIPT_NAVIDAD = '<script src="/assets/navidad-popup.v3.js" defer></script>';
 const POPUP_NAVIDAD_HASTA = 1799298000000;
 
 // Versiona /assets/*.js y *.css (se sirven con caché de 1 año): subir ASSET_V cada vez que cambie site.js o style.css.
