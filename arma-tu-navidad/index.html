@@ -122,6 +122,7 @@ img{max-width:100%}[hidden]{display:none!important}
 <meta property="og:image:alt" content="Mesa de Bronco con platos para compartir">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://restaurantebronco.com/assets/images/og-bronco.jpg">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-4363RZ4Z4T"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-4363RZ4Z4T');</script>
 </head>
 <body>
 <header class="band">
@@ -375,5 +376,21 @@ async function copy(){
 render();
 }
 </script>
+<script>/* medicion del cotizador: visitas, uso y cotizaciones enviadas (GA4 + pixel de Meta) */
+(function(){
+  var used=false;
+  function tot(){var m=((document.getElementById('tTot')||{}).textContent||'').replace(/[^0-9.]/g,'');return m?parseFloat(m):0;}
+  function pers(){var m=((document.getElementById('tMsg')||{}).textContent||'').match(/Somos (\d+)/);return m?parseInt(m[1],10):0;}
+  function ev(n,p){try{if(window.gtag)gtag('event',n,p);}catch(e){}}
+  document.addEventListener('click',function(e){
+    var a=e.target.closest('a,button');if(!a)return;
+    if(a.id==='tWa'){if(a.getAttribute('aria-disabled')==='true')return;var v=tot();
+      ev('cotizacion_enviada',{value:v,currency:'USD',personas:pers()});
+      try{if(window.fbq)fbq('track','Lead',{value:v,currency:'USD',content_name:'cotizador navidad'});}catch(e){}
+      return;}
+    if(a.id==='sWa'){if(a.getAttribute('aria-disabled')==='true')return;ev('cotizacion_compartida',{value:tot(),currency:'USD'});return;}
+    if(!used&&a.tagName==='BUTTON'){used=true;ev('cotizador_uso',{});}
+  },true);
+})();</script>
 </body>
 </html>
